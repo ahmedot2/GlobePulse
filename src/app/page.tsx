@@ -71,41 +71,37 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <div className="mx-auto grid grid-cols-1 gap-6 py-12 sm:grid-cols-2 md:grid-cols-3 lg:gap-8">
+          <div className="mx-auto grid grid-cols-1 gap-4 py-12 sm:grid-cols-2 md:grid-cols-3 lg:gap-6">
             {featuredItems.map((item: TravelItem) => {
               const category = getCategoryBySlug(item.categorySlug);
               return (
-                <Card
-                  key={item.id}
-                  className="flex flex-col overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl"
-                >
-                  <CardHeader className="flex flex-row items-start gap-4 space-y-0 pb-2">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                      {iconMap[item.categorySlug as keyof typeof iconMap] || (
-                        <MapPin className="h-6 w-6" />
-                      )}
+                <Link href={`/category/${item.categorySlug}`} key={item.id} className="card card--bento flex flex-col p-6 text-left relative overflow-hidden group">
+                   <Image
+                    src={`https://picsum.photos/seed/${item.id}/400/300`}
+                    alt={item.name}
+                    fill
+                    data-ai-hint={`${category?.name} travel`}
+                    className="object-cover -z-10 brightness-50"
+                  />
+                  <div className="relative z-10 flex flex-col h-full text-white">
+                    <div className="flex items-start justify-between">
+                      <CardTitle className="text-xl font-bold">{item.name}</CardTitle>
+                      <Badge variant="secondary" className="bg-white/20 text-white backdrop-blur-sm">
+                        #{item.rank}
+                      </Badge>
                     </div>
-                    <div className="flex-1">
-                      <CardTitle>{item.name}</CardTitle>
-                      <CardDescription>
-                        Rank #{item.rank} in {category?.name}
-                      </CardDescription>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-sm text-muted-foreground line-clamp-3">
+                    <CardDescription className="text-white/80 mt-1">
+                      in {category?.name}
+                    </CardDescription>
+                    <p className="text-sm text-white/90 line-clamp-3 mt-4 flex-grow">
                       {item.description}
                     </p>
-                  </CardContent>
-                  <div className="border-t bg-transparent p-4">
-                    <Button variant="ghost" asChild className="w-full justify-start">
-                       <Link href={`/category/${item.categorySlug}`}>
-                        View all {category?.name}
-                        <ArrowRight className="ml-auto h-4 w-4" />
-                      </Link>
-                    </Button>
+                    <div className="mt-auto pt-4 flex items-center text-sm font-medium">
+                      View all {category?.name}
+                      <ArrowRight className="ml-auto h-4 w-4 transform transition-transform group-hover:translate-x-1" />
+                    </div>
                   </div>
-                </Card>
+                </Link>
               );
             })}
           </div>
