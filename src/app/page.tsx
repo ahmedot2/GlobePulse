@@ -22,9 +22,9 @@ const iconMap = {
 };
 
 const featuredImageMap: { [key: string]: string } = {
-  'air-1': '/images/featured-airline.jpg',
-  'winter-1': '/images/featured-destination.jpg',
-  'hotel-1': '/images/featured-hotel.jpg',
+  'air-1': '/featured-airline.jpg',
+  'winter-1': '/featured-destination.jpg',
+  'hotel-1': '/featured-hotel.jpg',
 };
 
 export default function Home() {
@@ -86,7 +86,7 @@ export default function Home() {
                     alt={item.name}
                     fill
                     data-ai-hint={`${category?.name} travel`}
-                    className="-z-10 object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
+                    className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105 -z-10"
                   />
                   <div className="absolute inset-0 bg-black/50" />
                   <div className="relative z-10 flex flex-col h-full text-white">
