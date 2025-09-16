@@ -22,12 +22,6 @@ const iconMap = {
   hotels: <Building className="h-6 w-6" />,
 };
 
-const featuredImageMap: { [key: string]: string } = {
-  'air-1': '/featured-airline.jpg',
-  'winter-1': '/featured-destination.jpg',
-  'hotel-1': '/featured-hotel.jpg',
-};
-
 export default function Home() {
   return (
     <div className="flex flex-col">
@@ -42,12 +36,12 @@ export default function Home() {
         >
           Your browser does not support the video tag.
         </video>
-        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white bg-black/50 px-4">
-          <div className="space-y-4">
+        <div className="relative z-10 flex flex-col items-start justify-end h-full text-left text-white bg-black/50 p-8 md:p-12 lg:p-16">
+          <div className="space-y-4 max-w-2xl">
             <h1 className="text-4xl font-bold tracking-tighter sm:text-6xl xl:text-7xl/none font-headline">
               Discover 2025&apos;s Best in Travel
             </h1>
-            <p className="max-w-[700px] text-white/80 md:text-xl">
+            <p className="text-white/80 md:text-xl">
               GlobePulse is your curated guide to the top destinations,
               airlines, and hotels. Plan your next adventure with our expert
               rankings.
@@ -83,7 +77,7 @@ export default function Home() {
               return (
                 <Link href={`/category/${item.categorySlug}`} key={item.id} className="card--bento group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-lg p-6 text-left">
                    <Image
-                    src={featuredImageMap[item.id] || `https://picsum.photos/seed/${item.id}/400/300`}
+                    src={`/${item.id}.jpg`}
                     alt={item.name}
                     fill
                     data-ai-hint={`${category?.name} travel`}
