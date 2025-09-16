@@ -12,6 +12,7 @@ import { ArrowRight, Building, MapPin, Plane } from 'lucide-react';
 import { featuredItems, getCategoryBySlug, travelCategories } from '@/lib/data';
 import type { TravelItem } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
+import MagicBento from '@/components/globepulse/magic-bento';
 
 const iconMap = {
   destinations: <MapPin className="h-6 w-6" />,
@@ -123,15 +124,19 @@ export default function Home() {
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 py-12">
-            {travelCategories.map((category, index) => (
-              <Link href={`/category/${category.slug}`} key={category.slug}>
-                <Card className="h-full flex items-center justify-center p-4 text-center transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
-                  <CardTitle className="text-base sm:text-lg">{category.name}</CardTitle>
-                </Card>
-              </Link>
-            ))}
-          </div>
+          <MagicBento 
+            categories={travelCategories}
+            textAutoHide={true}
+            enableStars={true}
+            enableSpotlight={true}
+            enableBorderGlow={true}
+            enableTilt={true}
+            enableMagnetism={true}
+            clickEffect={true}
+            spotlightRadius={300}
+            particleCount={12}
+            glowColor="222, 83%, 20%"
+          />
         </div>
       </section>
     </div>
