@@ -36,7 +36,7 @@ export default function Header() {
           </Link>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="px-2 text-foreground/80 hover:text-foreground">Categories</Button>
+              <Button variant="ghost" className="px-2 text-foreground/80 hover:text-foreground hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0">Categories</Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <ScrollArea className="h-[400px] w-[350px] rounded-md border p-4">
@@ -75,7 +75,7 @@ export default function Header() {
                         <Link href="/" className="transition-colors hover:text-foreground/80 text-foreground">Home</Link>
                         <DropdownMenu modal={false}>
                             <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" className="px-2 justify-start text-foreground/80 hover:text-foreground -ml-2">Categories</Button>
+                            <Button variant="ghost" className="px-2 justify-start text-foreground/80 hover:text-foreground -ml-2 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0">Categories</Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
                               <ScrollArea className="h-[400px] w-[350px] rounded-md border p-4">
