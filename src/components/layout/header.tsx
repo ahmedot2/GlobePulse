@@ -34,7 +34,7 @@ export default function Header() {
           >
             Home
           </Link>
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="px-2 text-foreground/80 hover:text-foreground">Categories</Button>
             </DropdownMenuTrigger>
@@ -73,7 +73,7 @@ export default function Header() {
                     <SheetContent side="right">
                         <nav className="flex flex-col space-y-4 text-lg font-medium mt-8">
                         <Link href="/" className="transition-colors hover:text-foreground/80 text-foreground">Home</Link>
-                        <DropdownMenu>
+                        <DropdownMenu modal={false}>
                             <DropdownMenuTrigger asChild>
                             <Button variant="ghost" className="px-2 justify-start text-foreground/80 hover:text-foreground -ml-2">Categories</Button>
                             </DropdownMenuTrigger>
