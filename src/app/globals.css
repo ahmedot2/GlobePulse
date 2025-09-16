@@ -60,7 +60,6 @@
 
 @layer components {
     .card--bento {
-        background-color: hsl(var(--card));
         border: 1px solid hsl(var(--border));
         transition: all 0.2s ease-in-out;
         border-radius: 0.75rem; /* 12px */
