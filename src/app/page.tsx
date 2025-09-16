@@ -46,14 +46,20 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <Image
-              src="https://picsum.photos/seed/hero/600/400"
-              width="600"
-              height="400"
-              alt="Hero"
-              data-ai-hint="travel landscape"
-              className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
-            />
+            <div className="mx-auto aspect-video overflow-hidden rounded-xl sm:w-full lg:order-last">
+              <video
+                src="/hero-video.mp4"
+                width="600"
+                height="400"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover"
+              >
+                Your browser does not support the video tag.
+              </video>
+            </div>
           </div>
         </div>
       </section>
@@ -117,7 +123,7 @@ export default function Home() {
                 Explore All Categories
               </h2>
               <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                Dive into our comprehensive rankings for every aspect of your 2025 travel plans.
+                 Dive into our comprehensive rankings for every aspect of your 2025 travel plans.
               </p>
             </div>
           </div>
@@ -132,7 +138,7 @@ export default function Home() {
             clickEffect={true}
             spotlightRadius={300}
             particleCount={12}
-            glowColor="222, 83%, 20%"
+            glowColor="222, 83%, 12%"
           />
         </div>
       </section>
