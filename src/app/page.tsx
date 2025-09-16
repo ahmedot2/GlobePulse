@@ -23,43 +23,35 @@ const iconMap = {
 export default function Home() {
   return (
     <div className="flex flex-col">
-      <section className="w-full py-20 md:py-32 lg:py-40 bg-card">
-        <div className="container px-4 md:px-6">
-          <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-            <div className="flex flex-col justify-center space-y-4">
-              <div className="space-y-2">
-                <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline">
-                  Discover 2025&apos;s Best in Travel
-                </h1>
-                <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                  GlobePulse is your curated guide to the top destinations,
-                  airlines, and hotels. Plan your next adventure with our expert
-                  rankings.
-                </p>
-              </div>
-              <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                <Button asChild size="lg">
-                  <Link href="#featured">
-                    Explore Rankings
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
-            <div className="mx-auto aspect-video overflow-hidden rounded-xl sm:w-full lg:order-last">
-              <video
-                src="/hero-video.mp4"
-                width="600"
-                height="400"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              >
-                Your browser does not support the video tag.
-              </video>
-            </div>
+       <section className="relative w-full h-screen overflow-hidden">
+        <video
+          src="/hero-video.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute top-0 left-0 w-full h-full object-cover -z-10"
+        >
+          Your browser does not support the video tag.
+        </video>
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-white bg-black/50 px-4">
+          <div className="space-y-4">
+            <h1 className="text-4xl font-bold tracking-tighter sm:text-6xl xl:text-7xl/none font-headline">
+              Discover 2025&apos;s Best in Travel
+            </h1>
+            <p className="max-w-[700px] text-white/80 md:text-xl">
+              GlobePulse is your curated guide to the top destinations,
+              airlines, and hotels. Plan your next adventure with our expert
+              rankings.
+            </p>
+          </div>
+          <div className="mt-8 flex flex-col gap-2 min-[400px]:flex-row">
+            <Button asChild size="lg">
+              <Link href="#featured">
+                Explore Rankings
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
