@@ -47,6 +47,12 @@ export default function Header() {
           >
             Compare
           </Link>
+          <Link
+            href="/search"
+            className="transition-colors hover:text-foreground/80 text-foreground/60"
+          >
+            Search
+          </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
           <ThemeToggle />
