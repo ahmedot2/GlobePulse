@@ -22,6 +22,12 @@ const iconMap = {
   hotels: <Building className="h-6 w-6" />,
 };
 
+const featuredImageMap: { [key: string]: string } = {
+  'air-1': '/images/featured-airline.jpg',
+  'winter-1': '/images/featured-destination.jpg',
+  'hotel-1': '/images/featured-hotel.jpg',
+};
+
 export default function Home() {
   return (
     <div className="flex flex-col">
@@ -77,7 +83,7 @@ export default function Home() {
               return (
                 <Link href={`/category/${item.categorySlug}`} key={item.id} className="card--bento group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-lg p-6 text-left">
                    <Image
-                    src={`https://picsum.photos/seed/${item.id}/400/300`}
+                    src={featuredImageMap[item.id] || `https://picsum.photos/seed/${item.id}/400/300`}
                     alt={item.name}
                     fill
                     data-ai-hint={`${category?.name} travel`}
