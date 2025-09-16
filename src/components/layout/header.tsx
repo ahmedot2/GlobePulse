@@ -11,6 +11,7 @@ import {
 import {
     Sheet,
     SheetContent,
+    SheetTitle,
     SheetTrigger,
   } from "@/components/ui/sheet"
 import { travelCategories } from '@/lib/data';
@@ -71,6 +72,7 @@ export default function Header() {
                         </Button>
                     </SheetTrigger>
                     <SheetContent side="right">
+                        <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                         <nav className="flex flex-col space-y-4 text-lg font-medium mt-8">
                         <Link href="/" className="transition-colors hover:text-foreground/80 text-foreground">Home</Link>
                         <DropdownMenu modal={false}>
