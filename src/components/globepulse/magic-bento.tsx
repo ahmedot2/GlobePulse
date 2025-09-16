@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { useIsMobile } from '@/hooks/use-mobile';
 import type { TravelCategory } from '@/lib/types';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const DEFAULT_PARTICLE_COUNT = 12;
 const DEFAULT_SPOTLIGHT_RADIUS = 300;
@@ -467,6 +468,27 @@ const MagicBento = ({
   const isMobile = useIsMobile();
   const shouldDisableAnimations = disableAnimations || isMobile;
 
+  // Simple hashing function to get a unique-ish number from a string
+  const simpleHash = (str: string) => {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      const char = str.charCodeAt(i);
+      hash = (hash << 5) - hash + char;
+      hash |= 0; // Convert to 32bit integer
+    }
+    return Math.abs(hash);
+  };
+
+  const layouts = [
+    'col-span-2 row-span-2',
+    'col-span-1 row-span-1',
+    'col-span-1 row-span-1',
+    'col-span-1 row-span-2',
+    'col-span-1 row-span-1',
+    'col-span-2 row-span-1',
+    'col-span-1 row-span-1',
+  ];
+
   return (
     <>
       {enableSpotlight && (
@@ -479,15 +501,20 @@ const MagicBento = ({
         />
       )}
 
-      <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 py-12">
-        {categories.map((category) => {
-          const baseClassName = `card card--bento h-full flex items-center justify-center p-4 text-center ${textAutoHide ? 'card--text-autohide' : ''} ${enableBorderGlow ? 'card--border-glow' : ''}`;
+      <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-4 auto-rows-[200px] gap-4 py-12">
+        {categories.map((category, index) => {
+          const layoutClass = layouts[index % layouts.length];
+          const baseClassName = `card card--bento h-full flex items-end justify-start p-4 text-left relative overflow-hidden ${textAutoHide ? 'card--text-autohide' : ''} ${enableBorderGlow ? 'card--border-glow' : ''} ${layoutClass}`;
           const cardProps = {
             className: baseClassName,
             style: {
                 '--glow-color': glowColor,
             } as React.CSSProperties
           };
+
+          const imageId = simpleHash(category.slug);
+          const imageWidth = layoutClass.includes('col-span-2') ? 800 : 400;
+          const imageHeight = layoutClass.includes('row-span-2') ? 800 : 400;
 
           if (enableStars) {
             return (
@@ -502,8 +529,15 @@ const MagicBento = ({
                 enableMagnetism={enableMagnetism}
                 href={`/category/${category.slug}`}
               >
-                <div className="card__content">
-                  <h2 className="card__title text-base sm:text-lg">{category.name}</h2>
+                <Image
+                    src={`https://picsum.photos/seed/${imageId}/${imageWidth}/${imageHeight}`}
+                    alt={category.name}
+                    fill
+                    data-ai-hint={`${category.name} travel`}
+                    className="object-cover -z-10 brightness-50"
+                />
+                <div className="card__content text-white">
+                  <h2 className="card__title text-lg sm:text-xl font-bold">{category.name}</h2>
                 </div>
               </ParticleCard>
             );
@@ -514,13 +548,16 @@ const MagicBento = ({
               href={`/category/${category.slug}`}
               key={category.slug}
               {...cardProps}
-              ref={el => {
-                if (!el) return;
-                // Simplified logic for non-particle cards
-              }}
             >
-              <div className="card__content">
-                <h2 className="card__title text-base sm:text-lg">{category.name}</h2>
+                <Image
+                    src={`https://picsum.photos/seed/${imageId}/${imageWidth}/${imageHeight}`}
+                    alt={category.name}
+                    fill
+                    data-ai-hint={`${category.name} travel`}
+                    className="object-cover -z-10 brightness-50"
+                />
+              <div className="card__content text-white">
+                <h2 className="card__title text-lg sm:text-xl font-bold">{category.name}</h2>
               </div>
             </Link>
           );
