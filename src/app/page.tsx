@@ -9,8 +9,9 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Building, MapPin, Plane } from 'lucide-react';
-import { featuredItems, getCategoryBySlug } from '@/lib/data';
+import { featuredItems, getCategoryBySlug, travelCategories } from '@/lib/data';
 import type { TravelItem } from '@/lib/types';
+import { Badge } from '@/components/ui/badge';
 
 const iconMap = {
   destinations: <MapPin className="h-6 w-6" />,
@@ -106,6 +107,30 @@ export default function Home() {
                 </Card>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section id="categories" className="w-full py-12 md:py-24 lg:py-32 bg-card">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center space-y-4 text-center">
+            <div className="space-y-2">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">
+                Explore All Categories
+              </h2>
+              <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                Dive into our comprehensive rankings for every aspect of your 2025 travel plans.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 py-12">
+            {travelCategories.map((category, index) => (
+              <Link href={`/category/${category.slug}`} key={category.slug}>
+                <Card className="h-full flex items-center justify-center p-4 text-center transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
+                  <CardTitle className="text-base sm:text-lg">{category.name}</CardTitle>
+                </Card>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
