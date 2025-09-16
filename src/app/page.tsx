@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -79,13 +80,13 @@ export default function Home() {
             {featuredItems.map((item: TravelItem) => {
               const category = getCategoryBySlug(item.categorySlug);
               return (
-                <Link href={`/category/${item.categorySlug}`} key={item.id} className="card--bento group relative flex h-full flex-col overflow-hidden rounded-lg p-6 text-left">
+                <Link href={`/category/${item.categorySlug}`} key={item.id} className="card--bento group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-lg p-6 text-left">
                    <Image
                     src={featuredImageMap[item.id] || `https://picsum.photos/seed/${item.id}/400/300`}
                     alt={item.name}
                     fill
                     data-ai-hint={`${category?.name} travel`}
-                    className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
+                    className="-z-10 object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/50" />
                   <div className="relative z-10 flex flex-col h-full text-white">
