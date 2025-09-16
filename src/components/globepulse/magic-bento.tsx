@@ -468,17 +468,6 @@ const MagicBento = ({
   const isMobile = useIsMobile();
   const shouldDisableAnimations = disableAnimations || isMobile;
 
-  // Simple hashing function to get a unique-ish number from a string
-  const simpleHash = (str: string) => {
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      const char = str.charCodeAt(i);
-      hash = (hash << 5) - hash + char;
-      hash |= 0; // Convert to 32bit integer
-    }
-    return Math.abs(hash);
-  };
-
   const layouts = [
     'col-span-2 row-span-2',
     'col-span-1 row-span-1',
@@ -512,9 +501,7 @@ const MagicBento = ({
             } as React.CSSProperties
           };
 
-          const imageId = simpleHash(category.slug);
-          const imageWidth = layoutClass.includes('col-span-2') ? 800 : 400;
-          const imageHeight = layoutClass.includes('row-span-2') ? 800 : 400;
+          const imageSrc = `/images/${category.slug}.jpg`;
 
           if (enableStars) {
             return (
@@ -530,7 +517,7 @@ const MagicBento = ({
                 href={`/category/${category.slug}`}
               >
                 <Image
-                    src={`https://picsum.photos/seed/${imageId}/${imageWidth}/${imageHeight}`}
+                    src={imageSrc}
                     alt={category.name}
                     fill
                     data-ai-hint={`${category.name} travel`}
@@ -550,7 +537,7 @@ const MagicBento = ({
               {...cardProps}
             >
                 <Image
-                    src={`https://picsum.photos/seed/${imageId}/${imageWidth}/${imageHeight}`}
+                    src={imageSrc}
                     alt={category.name}
                     fill
                     data-ai-hint={`${category.name} travel`}
