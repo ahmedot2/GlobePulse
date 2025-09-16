@@ -23,9 +23,9 @@ const iconMap = {
 };
 
 const featuredImageMap: { [key: string]: string } = {
-  'air-1': '/images/featured-airline.jpg',
-  'winter-1': '/images/featured-destination.jpg',
-  'hotel-1': '/images/featured-hotel.jpg',
+  'air-1': '/featured-airline.jpg',
+  'winter-1': '/featured-destination.jpg',
+  'hotel-1': '/featured-hotel.jpg',
 };
 
 export default function Home() {
