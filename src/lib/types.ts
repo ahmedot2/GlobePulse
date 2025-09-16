@@ -16,4 +16,5 @@ export interface TravelItem {
   rank: number;
   description: string;
   stats: Stat[];
+  link?: string;
 }

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Globe } from 'lucide-react';
+import { Globe, Menu } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import {
@@ -8,6 +8,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+    Sheet,
+    SheetContent,
+    SheetTrigger,
+  } from "@/components/ui/sheet"
 import { travelCategories } from '@/lib/data';
 
 
@@ -24,13 +29,13 @@ export default function Header() {
         <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
           <Link
             href="/"
-            className="transition-colors hover:text-foreground/80 text-foreground/60"
+            className="transition-colors hover:text-foreground/80 text-foreground"
           >
             Home
           </Link>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="px-2 text-foreground/60 hover:text-foreground/80">Categories</Button>
+              <Button variant="ghost" className="px-2 text-foreground/80 hover:text-foreground">Categories</Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               {travelCategories.map(category => (
@@ -43,18 +48,46 @@ export default function Header() {
 
           <Link
             href="/compare"
-            className="transition-colors hover:text-foreground/80 text-foreground/60"
+            className="transition-colors hover:text-foreground/80 text-foreground"
           >
             Compare
           </Link>
           <Link
             href="/search"
-            className="transition-colors hover:text-foreground/80 text-foreground/60"
+            className="transition-colors hover:text-foreground/80 text-foreground"
           >
             Search
           </Link>
         </nav>
         <div className="flex flex-1 items-center justify-end space-x-4">
+            <div className="md:hidden">
+                <Sheet>
+                    <SheetTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                            <Menu />
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent side="right">
+                        <nav className="flex flex-col space-y-4 text-lg font-medium mt-8">
+                        <Link href="/" className="transition-colors hover:text-foreground/80 text-foreground">Home</Link>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" className="px-2 justify-start text-foreground/80 hover:text-foreground -ml-2">Categories</Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent>
+                            {travelCategories.map(category => (
+                                <DropdownMenuItem key={category.slug} asChild>
+                                <Link href={`/category/${category.slug}`}>{category.name}</Link>
+                                </DropdownMenuItem>
+                            ))}
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                        <Link href="/compare" className="transition-colors hover:text-foreground/80 text-foreground">Compare</Link>
+                        <Link href="/search" className="transition-colors hover:text-foreground/80 text-foreground">Search</Link>
+                        </nav>
+                    </SheetContent>
+                </Sheet>
+            </div>
           <ThemeToggle />
         </div>
       </div>

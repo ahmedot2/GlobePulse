@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { ArrowUpDown } from "lucide-react";
+import { ArrowUpDown, ExternalLink } from "lucide-react";
+import Link from "next/link";
 
 type SortKey = "rank" | "name";
 type SortDirection = "asc" | "desc";
@@ -84,6 +85,7 @@ export function CategoryTable({ items }: { items: TravelItem[] }) {
               <SortableHeader sortableKey="name">Name</SortableHeader>
               <TableHead>Description</TableHead>
               <TableHead className="hidden md:table-cell">Stats</TableHead>
+              <TableHead>Link</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -105,11 +107,20 @@ export function CategoryTable({ items }: { items: TravelItem[] }) {
                       ))}
                     </div>
                   </TableCell>
+                  <TableCell>
+                    {item.link && (
+                      <Button variant="ghost" size="icon" asChild>
+                        <Link href={item.link} target="_blank">
+                          <ExternalLink className="h-4 w-4" />
+                        </Link>
+                      </Button>
+                    )}
+                  </TableCell>
                 </TableRow>
               ))
             ) : (
               <TableRow>
-                <TableCell colSpan={4} className="h-24 text-center">
+                <TableCell colSpan={5} className="h-24 text-center">
                   No results found.
                 </TableCell>
               </TableRow>
