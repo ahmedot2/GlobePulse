@@ -72,12 +72,13 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto grid grid-cols-1 gap-4 py-12 sm:grid-cols-2 md:grid-cols-3 lg:gap-6">
-            {featuredItems.map((item: TravelItem) => {
+            {featuredItems.map((item: TravelItem, index) => {
               const category = getCategoryBySlug(item.categorySlug);
+              const imageFilenames = ['featured-airline.jpg', 'featured-destination.jpg', 'featured-hotel.jpg'];
               return (
                 <Link href={`/category/${item.categorySlug}`} key={item.id} className="card--bento group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-lg p-6 text-left">
                    <Image
-                    src={`/${item.id}.jpg`}
+                    src={`/${imageFilenames[index]}`}
                     alt={item.name}
                     fill
                     data-ai-hint={`${category?.name} travel`}
