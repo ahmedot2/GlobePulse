@@ -1,9 +1,13 @@
+import { SearchClient } from "@/components/globepulse/search-client";
+import { getAllItems, travelCategories } from "@/lib/data";
+
 export const metadata = {
   title: "Search | GlobePulse",
   description: "Search our entire travel directory.",
 };
 
 export default function SearchPage() {
+  const allItems = getAllItems();
   return (
     <div className="container mx-auto max-w-7xl px-4 py-8 md:px-6 lg:py-12">
       <div className="space-y-4 text-center mb-12">
@@ -14,7 +18,7 @@ export default function SearchPage() {
           Find exactly what you&apos;re looking for in our comprehensive travel rankings.
         </p>
       </div>
-      {/* Search functionality will be added here */}
+      <SearchClient allItems={allItems} categories={travelCategories} />
     </div>
   );
 }
