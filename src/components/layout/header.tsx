@@ -14,6 +14,7 @@ import {
     SheetTrigger,
   } from "@/components/ui/sheet"
 import { travelCategories } from '@/lib/data';
+import { ScrollArea } from '../ui/scroll-area';
 
 
 export default function Header() {
@@ -38,11 +39,13 @@ export default function Header() {
               <Button variant="ghost" className="px-2 text-foreground/80 hover:text-foreground">Categories</Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-              {travelCategories.map(category => (
-                <DropdownMenuItem key={category.slug} asChild>
-                  <Link href={`/category/${category.slug}`}>{category.name}</Link>
-                </DropdownMenuItem>
-              ))}
+              <ScrollArea className="h-[400px] w-[350px] rounded-md border p-4">
+                {travelCategories.map(category => (
+                  <DropdownMenuItem key={category.slug} asChild>
+                    <Link href={`/category/${category.slug}`}>{category.name}</Link>
+                  </DropdownMenuItem>
+                ))}
+              </ScrollArea>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -75,11 +78,13 @@ export default function Header() {
                             <Button variant="ghost" className="px-2 justify-start text-foreground/80 hover:text-foreground -ml-2">Categories</Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
-                            {travelCategories.map(category => (
-                                <DropdownMenuItem key={category.slug} asChild>
-                                <Link href={`/category/${category.slug}`}>{category.name}</Link>
-                                </DropdownMenuItem>
-                            ))}
+                              <ScrollArea className="h-[400px] w-[350px] rounded-md border p-4">
+                                {travelCategories.map(category => (
+                                    <DropdownMenuItem key={category.slug} asChild>
+                                    <Link href={`/category/${category.slug}`}>{category.name}</Link>
+                                    </DropdownMenuItem>
+                                ))}
+                              </ScrollArea>
                             </DropdownMenuContent>
                         </DropdownMenu>
                         <Link href="/compare" className="transition-colors hover:text-foreground/80 text-foreground">Compare</Link>
