@@ -68,7 +68,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           {topPicks.map((pick) => (
             <Card key={pick.id} className="overflow-hidden">
                 <Image
-                    src={`/${pick.categorySlug}-${pick.rank}.jpg?v=1`}
+                    src={`/${pick.categorySlug}-${pick.rank}.jpg?ver=123`}
                     alt={pick.name}
                     width={400}
                     height={250}
