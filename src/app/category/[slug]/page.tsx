@@ -68,7 +68,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           {topPicks.map((pick) => (
             <Card key={pick.id} className="overflow-hidden">
                 <Image
-                    src={`https://picsum.photos/seed/${pick.id}/400/250`}
+                    src={`/${pick.categorySlug}-${pick.rank}.jpg`}
                     alt={pick.name}
                     width={400}
                     height={250}
@@ -79,8 +79,8 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                 <CardTitle className="flex items-center justify-between">
                   {pick.name}
                   {pick.rank === 1 ? (
-                    <div className="flex items-center gap-2 text-secondary">
-                      <Trophy className="h-5 w-5 text-yellow-500" />
+                    <div className="flex items-center gap-2 text-yellow-500">
+                      <Trophy className="h-5 w-5" />
                       <span className="font-bold text-yellow-500">#1</span>
                     </div>
                   ) : pick.rank === 2 ? (
