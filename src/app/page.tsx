@@ -84,7 +84,7 @@ export default function Home() {
                     data-ai-hint={`${category?.name} travel`}
                     className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-black/50" />
+                  <div className="absolute inset-0 bg-black/40" />
                   <div className="relative z-10 flex flex-col h-full text-white">
                     <div className="flex items-start justify-between">
                       <CardTitle className="text-xl font-bold">{item.name}</CardTitle>
