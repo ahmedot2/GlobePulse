@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Globe, Menu } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import {
@@ -26,7 +26,6 @@ export default function Header() {
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center space-x-2">
-            <Globe className="h-6 w-6 text-primary [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.5))]" />
             <span className="font-bold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]">GlobePulse</span>
           </Link>
         </div>
