@@ -23,7 +23,7 @@ export default function Footer() {
             <div className="space-y-4">
               <h4 className="font-semibold">Categories</h4>
               <ul className="space-y-2 text-sm">
-                <li><Link href="/category/winter-destinations" className="text-muted-foreground hover:text-foreground">Destinations</Link></li>
+                <li><Link href="/category/festivals" className="text-muted-foreground hover:text-foreground">Festivals</Link></li>
                 <li><Link href="/category/airlines" className="text-muted-foreground hover:text-foreground">Airlines</Link></li>
                 <li><Link href="/category/hotel-chains" className="text-muted-foreground hover:text-foreground">Hotel Chains</Link></li>
               </ul>
