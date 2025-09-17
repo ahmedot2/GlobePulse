@@ -30,12 +30,6 @@ export default function Header() {
           </Link>
         </div>
         <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
-          <Link
-            href="/"
-            className={navLinkClasses}
-          >
-            Home
-          </Link>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className={`${navLinkClasses} px-2 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0`}>Categories</Button>
@@ -75,7 +69,6 @@ export default function Header() {
                     <SheetContent side="right">
                         <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
                         <nav className="flex flex-col space-y-4 text-lg font-medium mt-8">
-                        <Link href="/" className="transition-colors hover:text-foreground/80 text-foreground">Home</Link>
                         <DropdownMenu modal={false}>
                             <DropdownMenuTrigger asChild>
                             <Button variant="ghost" className="px-2 justify-start text-foreground/80 hover:text-foreground -ml-2 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0">Categories</Button>
