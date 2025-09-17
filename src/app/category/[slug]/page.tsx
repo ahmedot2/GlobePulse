@@ -11,6 +11,7 @@ import {
 import { CategoryTable } from "@/components/globepulse/category-table";
 import { Badge } from "@/components/ui/badge";
 import { Trophy, Medal, Award } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const category = getCategoryBySlug(params.slug);
@@ -73,7 +74,10 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                     width={400}
                     height={250}
                     data-ai-hint={`${category.name} travel`}
-                    className="w-full h-auto"
+                    className={cn(
+                      "w-full h-auto",
+                      pick.rank === 1 && "h-[250px] object-cover"
+                    )}
                 />
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
