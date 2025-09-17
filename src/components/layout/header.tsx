@@ -19,7 +19,7 @@ import { ScrollArea } from '../ui/scroll-area';
 
 
 export default function Header() {
-  const navLinkClasses = "transition-colors hover:text-foreground/80 text-foreground [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]";
+  const navLinkClasses = "transition-colors hover:text-foreground/80 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]";
   
   return (
     <header className="sticky top-0 z-50 w-full">
