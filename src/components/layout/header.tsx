@@ -74,13 +74,13 @@ export default function Header() {
                             <Button variant="ghost" className="px-2 justify-start text-foreground/80 hover:text-foreground -ml-2 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0">Categories</Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
-                              <ScrollArea className="h-[400px] w-[350px] rounded-md border p-4">
+                              <div className="h-[400px] w-[300px] overflow-y-auto rounded-md border p-4">
                                 {travelCategories.map(category => (
                                     <DropdownMenuItem key={category.slug} asChild>
                                     <Link href={`/category/${category.slug}`}>{category.name}</Link>
                                     </DropdownMenuItem>
                                 ))}
-                              </ScrollArea>
+                              </div>
                             </DropdownMenuContent>
                         </DropdownMenu>
                         <Link href="/compare" className="transition-colors hover:text-foreground/80 text-foreground">Compare</Link>
