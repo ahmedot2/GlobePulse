@@ -19,25 +19,27 @@ import { ScrollArea } from '../ui/scroll-area';
 
 
 export default function Header() {
+  const navLinkClasses = "transition-colors hover:text-foreground/80 text-foreground [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]";
+  
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full">
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center space-x-2">
-            <Globe className="h-6 w-6 text-primary" />
-            <span className="font-bold">GlobePulse</span>
+            <Globe className="h-6 w-6 text-primary [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.5))]" />
+            <span className="font-bold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]">GlobePulse</span>
           </Link>
         </div>
         <nav className="hidden items-center space-x-6 text-sm font-medium md:flex">
           <Link
             href="/"
-            className="transition-colors hover:text-foreground/80 text-foreground"
+            className={navLinkClasses}
           >
             Home
           </Link>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="px-2 text-foreground/80 hover:text-foreground hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0">Categories</Button>
+              <Button variant="ghost" className={`${navLinkClasses} px-2 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0`}>Categories</Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <ScrollArea className="h-[400px] w-[350px] rounded-md border p-4">
@@ -52,13 +54,13 @@ export default function Header() {
 
           <Link
             href="/compare"
-            className="transition-colors hover:text-foreground/80 text-foreground"
+            className={navLinkClasses}
           >
             Compare
           </Link>
           <Link
             href="/search"
-            className="transition-colors hover:text-foreground/80 text-foreground"
+            className={navLinkClasses}
           >
             Search
           </Link>
@@ -68,7 +70,7 @@ export default function Header() {
                 <Sheet>
                     <SheetTrigger asChild>
                         <Button variant="ghost" size="icon">
-                            <Menu />
+                            <Menu className="text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.5))]"/>
                         </Button>
                     </SheetTrigger>
                     <SheetContent side="right">
