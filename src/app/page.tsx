@@ -89,7 +89,7 @@ export default function Home() {
                     <div className="flex items-start justify-between">
                       <CardTitle className="text-xl font-bold">{item.name}</CardTitle>
                       {item.rank === 1 ? (
-                        <div className="flex items-center gap-2 text-white bg-secondary/80 backdrop-blur-sm rounded-full px-3 py-1 text-sm">
+                        <div className="flex items-center gap-2 text-white bg-gradient-to-br from-yellow-400 to-yellow-600 border border-yellow-500 backdrop-blur-sm rounded-full px-3 py-1 text-sm shadow-lg">
                           <Trophy className="h-4 w-4" />
                           <span className="font-bold">#1</span>
                         </div>
