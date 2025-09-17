@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/accordion";
 import { CategoryTable } from "@/components/globepulse/category-table";
 import { Badge } from "@/components/ui/badge";
+import { Trophy } from "lucide-react";
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const category = getCategoryBySlug(params.slug);
@@ -77,7 +78,14 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   {pick.name}
-                  <Badge variant="secondary">Rank #{pick.rank}</Badge>
+                  {pick.rank === 1 ? (
+                    <div className="flex items-center gap-2 text-secondary">
+                      <Trophy className="h-5 w-5" />
+                      <span className="font-bold">#1</span>
+                    </div>
+                  ) : (
+                    <Badge variant="secondary">Rank #{pick.rank}</Badge>
+                  )}
                 </CardTitle>
               </CardHeader>
               <CardContent>
