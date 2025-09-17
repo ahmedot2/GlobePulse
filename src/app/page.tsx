@@ -42,7 +42,7 @@ export default function Home() {
               Discover 2025&apos;s Best in Travel
             </h1>
             <p className="text-white/80 md:text-xl">
-              <span className="font-bold">GlobePulse</span> is your curated guide to the top destinations,
+              <span className="font-bold text-white">GlobePulse</span> is your curated guide to the top destinations,
               airlines, and hotels. Plan your next adventure with our expert
               rankings.
             </p>
