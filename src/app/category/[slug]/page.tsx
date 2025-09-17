@@ -68,14 +68,15 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         <div className="grid gap-8 md:grid-cols-3">
           {topPicks.map((pick) => (
             <Card key={pick.id} className="overflow-hidden">
-                <Image
-                    src={`/${pick.categorySlug}-${pick.rank}.jpg?ver=123`}
-                    alt={pick.name}
-                    width={400}
-                    height={250}
-                    data-ai-hint={`${category.name} travel`}
-                    className="w-full h-auto"
-                />
+                <div className="relative aspect-video">
+                    <Image
+                        src={`/${pick.categorySlug}-${pick.rank}.jpg?ver=123`}
+                        alt={pick.name}
+                        fill
+                        data-ai-hint={`${category.name} travel`}
+                        className="object-cover"
+                    />
+                </div>
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   {pick.name}
