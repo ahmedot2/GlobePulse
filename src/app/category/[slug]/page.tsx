@@ -70,7 +70,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
             <Card key={pick.id} className="overflow-hidden">
                 <div className="relative aspect-video">
                     <Image
-                        src={`/${pick.categorySlug}-${pick.rank}.jpg?ver=123`}
+                        src={`/${pick.categorySlug}-${pick.rank}.jpg?ver=456`}
                         alt={pick.name}
                         fill
                         data-ai-hint={`${category.name} travel`}
