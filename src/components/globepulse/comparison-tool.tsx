@@ -12,6 +12,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
+import { Trophy } from "lucide-react";
 
 export function ComparisonTool({
   allItems,
@@ -66,7 +67,14 @@ export function ComparisonTool({
               <CardTitle>{item.name}</CardTitle>
               <CardDescription>{category?.name}</CardDescription>
             </div>
-            <Badge variant="secondary">Rank #{item.rank}</Badge>
+            {item.rank === 1 ? (
+              <div className="flex items-center gap-2 text-secondary">
+                <Trophy className="h-5 w-5" />
+                <span className="font-bold">#1</span>
+              </div>
+            ) : (
+                <Badge variant="secondary">Rank #{item.rank}</Badge>
+            )}
           </div>
         </CardHeader>
         <CardContent className="space-y-4">

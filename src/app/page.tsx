@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Building, MapPin, Plane } from 'lucide-react';
+import { ArrowRight, Building, MapPin, Plane, Trophy } from 'lucide-react';
 import { featuredItems, getCategoryBySlug, travelCategories } from '@/lib/data';
 import type { TravelItem } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
@@ -88,9 +88,16 @@ export default function Home() {
                   <div className="relative z-10 flex flex-col h-full text-white">
                     <div className="flex items-start justify-between">
                       <CardTitle className="text-xl font-bold">{item.name}</CardTitle>
-                      <Badge variant="secondary" className="bg-white/20 text-white backdrop-blur-sm">
-                        #{item.rank}
-                      </Badge>
+                      {item.rank === 1 ? (
+                        <div className="flex items-center gap-2 text-secondary-foreground bg-secondary/80 backdrop-blur-sm rounded-full px-3 py-1 text-sm">
+                          <Trophy className="h-4 w-4" />
+                          <span className="font-bold">#1</span>
+                        </div>
+                      ) : (
+                         <Badge variant="secondary" className="bg-white/20 text-white backdrop-blur-sm">
+                            #{item.rank}
+                         </Badge>
+                      )}
                     </div>
                     <CardDescription className="text-white/80 mt-1">
                       in {category?.name}
