@@ -31,9 +31,9 @@ export default function Footer() {
             <div className="space-y-4">
               <h4 className="font-semibold">Support</h4>
               <ul className="space-y-2 text-sm">
-                <li><Link href="#" className="text-muted-foreground hover:text-foreground">About Us</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-foreground">Contact</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-foreground">FAQ</Link></li>
+                <li><Link href="/about" className="text-muted-foreground hover:text-foreground">About Us</Link></li>
+                <li><Link href="/contact" className="text-muted-foreground hover:text-foreground">Contact</Link></li>
+                <li><Link href="/faq" className="text-muted-foreground hover:text-foreground">FAQ</Link></li>
               </ul>
             </div>
             <div className="space-y-4 col-span-2 md:col-span-1">
