@@ -501,7 +501,7 @@ const MagicBento = ({
             } as React.CSSProperties
           };
 
-          const imageSrc = `/${category.slug}.jpg`;
+          const imageSrc = `/${category.slug}.jpg?v=${Date.now()}`;
 
           if (enableStars) {
             return (
