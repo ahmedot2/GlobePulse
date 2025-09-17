@@ -1,3 +1,4 @@
+
 "use client";
 import { useRef, useEffect, useCallback, useState } from 'react';
 import { gsap } from 'gsap';
@@ -521,9 +522,10 @@ const MagicBento = ({
                     alt={category.name}
                     fill
                     data-ai-hint={`${category.name} travel`}
-                    className="object-cover -z-10 brightness-50"
+                    className="object-cover"
                 />
-                <div className="card__content text-white">
+                <div className="absolute inset-0 bg-black/40" />
+                <div className="card__content text-white relative z-10">
                   <h2 className="card__title text-lg sm:text-xl font-bold">{category.name}</h2>
                 </div>
               </ParticleCard>
@@ -541,9 +543,10 @@ const MagicBento = ({
                     alt={category.name}
                     fill
                     data-ai-hint={`${category.name} travel`}
-                    className="object-cover -z-10 brightness-50"
+                    className="object-cover"
                 />
-              <div className="card__content text-white">
+                <div className="absolute inset-0 bg-black/40" />
+              <div className="card__content text-white relative z-10">
                 <h2 className="card__title text-lg sm:text-xl font-bold">{category.name}</h2>
               </div>
             </Link>
@@ -555,3 +558,5 @@ const MagicBento = ({
 };
 
 export default MagicBento;
+
+    
