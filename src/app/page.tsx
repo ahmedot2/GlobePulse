@@ -78,7 +78,7 @@ export default function Home() {
               return (
                 <Link href={`/category/${item.categorySlug}`} key={item.id} className="card--bento group relative flex h-full min-h-[300px] flex-col overflow-hidden rounded-lg p-6 text-left">
                    <Image
-                    src={`/${imageFilenames[index]}`}
+                    src={`/${imageFilenames[index]}?v=1`}
                     alt={item.name}
                     fill
                     data-ai-hint={`${category?.name} travel`}
