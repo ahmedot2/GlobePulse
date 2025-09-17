@@ -84,7 +84,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                       <span className="font-bold">#1</span>
                     </div>
                   ) : (
-                    <Badge variant="secondary">Rank #{pick.rank}</Badge>
+                    <Badge variant="outline">Rank #{pick.rank}</Badge>
                   )}
                 </CardTitle>
               </CardHeader>
