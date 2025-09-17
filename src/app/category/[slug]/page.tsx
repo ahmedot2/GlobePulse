@@ -74,10 +74,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
                     width={400}
                     height={250}
                     data-ai-hint={`${category.name} travel`}
-                    className={cn(
-                      "w-full h-auto",
-                      pick.rank === 1 && "h-[250px] object-cover"
-                    )}
+                    className="w-full h-auto"
                 />
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
