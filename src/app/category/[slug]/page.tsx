@@ -59,10 +59,6 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         </p>
       </div>
 
-      <div className="my-12">
-         <CategoryTable items={items} />
-      </div>
-
       <section className="my-12 md:my-24">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-center mb-8 font-headline">
           Editor&apos;s Top Picks
@@ -93,6 +89,10 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           ))}
         </div>
       </section>
+
+      <div className="my-12">
+         <CategoryTable items={items} />
+      </div>
 
       <section className="my-12 md:my-24 max-w-4xl mx-auto">
         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-center mb-8 font-headline">
