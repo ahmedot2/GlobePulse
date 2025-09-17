@@ -22,7 +22,7 @@ export default function Header() {
   const navLinkClasses = "transition-colors hover:text-foreground/80 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]";
   
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className="absolute top-0 z-50 w-full">
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center space-x-2">
