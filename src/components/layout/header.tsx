@@ -11,11 +11,14 @@ import {
 import {
     Sheet,
     SheetContent,
+    SheetDescription,
+    SheetHeader,
     SheetTitle,
     SheetTrigger,
   } from "@/components/ui/sheet"
 import { travelCategories } from '@/lib/data';
 import { ScrollArea } from '../ui/scroll-area';
+import { Separator } from '../ui/separator';
 
 
 export default function Header() {
@@ -66,26 +69,23 @@ export default function Header() {
                             <Menu className="text-white [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.5))]"/>
                         </Button>
                     </SheetTrigger>
-                    <SheetContent side="right">
-                        <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-                        <nav className="flex flex-col space-y-4 text-lg font-medium mt-8">
-                        <DropdownMenu modal={false}>
-                            <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" className="px-2 justify-start text-foreground/80 hover:text-foreground -ml-2 hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0">Categories</Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                              <div className="h-[400px] w-[300px] overflow-y-auto rounded-md border p-4">
+                    <SheetContent side="right" className="w-full max-w-sm">
+                        <SheetHeader>
+                            <SheetTitle>Navigation</SheetTitle>
+                        </SheetHeader>
+                        <ScrollArea className="h-[calc(100%-4rem)]">
+                            <nav className="flex flex-col space-y-4 text-lg font-medium p-4">
+                                <Link href="/compare" className="transition-colors hover:text-foreground/80 text-foreground">Compare</Link>
+                                <Link href="/search" className="transition-colors hover:text-foreground/80 text-foreground">Search</Link>
+                                <Separator />
+                                <h3 className="font-semibold">Categories</h3>
                                 {travelCategories.map(category => (
-                                    <DropdownMenuItem key={category.slug} asChild>
-                                    <Link href={`/category/${category.slug}`}>{category.name}</Link>
-                                    </DropdownMenuItem>
+                                    <Link key={category.slug} href={`/category/${category.slug}`} className="transition-colors hover:text-foreground/80 text-muted-foreground text-base">
+                                        {category.name}
+                                    </Link>
                                 ))}
-                              </div>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
-                        <Link href="/compare" className="transition-colors hover:text-foreground/80 text-foreground">Compare</Link>
-                        <Link href="/search" className="transition-colors hover:text-foreground/80 text-foreground">Search</Link>
-                        </nav>
+                            </nav>
+                        </ScrollArea>
                     </SheetContent>
                 </Sheet>
             </div>
