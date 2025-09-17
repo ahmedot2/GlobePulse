@@ -49,7 +49,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
   ];
 
   return (
-    <div className="container mx-auto px-4 py-8 md:px-6 lg:py-12">
+    <div className="container mx-auto px-4 py-8 md:px-6 lg:py-12 pt-24 md:pt-32">
       <div className="space-y-4 text-center">
         <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline">
           Top {category.name} of 2025
